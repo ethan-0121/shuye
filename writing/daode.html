@@ -3,32 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>你以为自己善良，可能只是还没遇到考验 · Ethan</title>
+  <title>你以为自己善良，可能只是还没遇到考验 · 𝐸𝓉𝒽𝒶𝓃 · 𝒴𝒾</title>
   <meta name="description" content="每个人站在自己的处境里，都能把自私解释成合理的自保，把算计说成是无奈之举" />
-  <meta name="theme-color" content="#f3eee2" />
+  <meta name="theme-color" content="#f8f5ef" />
   <link rel="icon" href="../assets/favicon.ico?v=2" sizes="any" />
   <link rel="icon" type="image/png" href="../assets/icon-32.png?v=2" sizes="32x32" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2" />
+  <link rel="alternate" type="application/rss+xml" title="易 · Ethan 的个人站" href="https://ethanyi.me/rss.xml" />
   <link rel="stylesheet" href="../assets/style.css?v=fa03ab5c" />
-  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    :root {
+      --paper: #f8f5ef;
+      --paper-hi: #fdfbf7;
+      --ink: #38352f;
+      --ink-soft: #57524a;
+      --muted: #79736a;
+      --line: #e4ddd2;
+      --line-strong: #cfc7ba;
+      --accent: #2547e8;
+      --accent-hover: #1c36bd;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --sans: "Aptos", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    body {
+      background: var(--paper);
+      font-family: var(--sans);
+    }
+    body::after { display: none; }
+
+    .wrap-wide {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: clamp(1.2rem, 4vw, 2.4rem);
+    }
+
+    /* 顶栏：与首页滚入纸底后的样式一致 */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(248, 245, 239, 0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 72px; gap: 1rem;
+    }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      text-decoration: none; color: var(--ink); font-weight: 600;
+    }
+    .brand-avatar {
+      width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    }
+    .brand-text {
+      font-family: var(--serif); font-size: 1.32rem; letter-spacing: 0.03em;
+    }
+    .main-nav { display: flex; align-items: center; gap: clamp(1.1rem, 3vw, 2.2rem); }
+    .main-nav a {
+      color: var(--ink-soft); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+    }
+    .main-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+
+    /* 正文阅读区：保持舒适行长，配色与首页统一 */
+    .article-shell { padding-top: clamp(2.2rem, 5vw, 3.6rem); }
+    .article-head { border-bottom-color: var(--line); }
+    .article-running-head { justify-content: flex-start; margin-bottom: 1.4rem; }
+    .article-category {
+      display: inline-block; padding: 0.2rem 0.7rem;
+      border: 1px solid var(--accent-line, #d6e0fb); border-radius: 999px;
+      background: #ebf0fe; color: var(--accent);
+      font-size: 0.75rem; letter-spacing: 0.08em;
+    }
+    .article-category:hover { border-color: var(--accent); background: #e2ebfd; }
+    .article h1 { color: var(--ink); font-weight: 600; }
+    .article-meta { font-family: var(--sans); }
+    .article-body p { color: var(--ink-soft); }
+    .article-body code { background: #f0ece5; }
+    .article-body pre { background: #f0ece5; }
+    .article-body pre code { background: none; }
+    .article-body p > img, .article-figure a { background: var(--paper-hi); }
+    .article-body blockquote { background: rgba(37, 71, 232, 0.03); }
+
+    .back-link { font-weight: 500; letter-spacing: 0.04em; }
+    .back-link:hover { color: var(--accent); }
+
+    /* 页脚：与首页完全一致 */
+    .article-footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 0.5rem 1.5rem; padding-top: 1.6rem; padding-bottom: 2.2rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .hide-sm { display: none; }
+      .header-inner { height: 62px; }
+      .brand-text { font-size: 1.15rem; }
+      .main-nav { gap: 1.1rem; }
+      .main-nav a { font-size: 0.84rem; }
+      .article-foot { flex-wrap: wrap; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
 
-  <header class="site-nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="../index.html">Ethan<span class="brand-dot">·</span><span class="brand-sub">易</span></a>
-      <nav class="nav-links" aria-label="页面导航">
-        <a class="nav-back" href="../index.html#book-pages">← 书页</a>
+  <header class="site-header">
+    <div class="wrap-wide header-inner">
+      <a class="brand-link" href="../index.html" aria-label="回到首页">
+        <img class="brand-avatar" src="../assets/images/avatar.jpg" alt="Ethan 头像" />
+        <span class="brand-text">𝐸𝓉𝒽𝒶𝓃 · 𝒴𝒾</span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a class="hide-sm" href="../index.html#about">关于我</a>
+        <a class="hide-sm" href="../index.html#practice">精选教程</a>
+        <a href="../index.html#book-pages">书页</a>
+        <a href="../index.html#contact">联系我</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap article-shell" id="main">
     <article class="article">
-      <header class="article-head animate-up">
+      <header class="article-head">
         <div class="article-running-head">
-          <p class="article-motto">写下，才看见。</p>
           <a class="article-category" href="../index.html?cat=observation#book-pages">观察</a>
         </div>
         <h1>你以为自己善良，可能只是还没遇到考验</h1>
@@ -101,26 +202,21 @@
         <nav class="article-links" aria-label="在别处">
           <a href="https://x.com/Yi920224" target="_blank" rel="me noopener">X</a>
           <span class="sep" aria-hidden="true">·</span>
-          <a href="https://weibo.com/u/2597761033" target="_blank" rel="me noopener">微博</a>
-          <span class="sep" aria-hidden="true">·</span>
-          <a href="https://www.zhihu.com/people/qyyyyyzhu" target="_blank" rel="me noopener">知乎</a>
-          <span class="sep" aria-hidden="true">·</span>
           <a href="https://github.com/ethan-0121/shuye" target="_blank" rel="me noopener">GitHub</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://www.douyin.com/user/self" target="_blank" rel="me noopener">抖音</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://www.xiaohongshu.com/user/profile/64abec57000000001c02be5a" target="_blank" rel="me noopener">小红书</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="../rss.xml" target="_blank" rel="noopener">RSS</a>
         </nav>
       </div>
     </article>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© 2026 Ethan</p>
-      <div class="footer-note">
-        <p>人是闲的 · 纸是暖的，字是慢的</p>
-        <p class="footer-mail">写信 · <a href="mailto:wosqinyi@qq.com">wosqinyi@qq.com</a></p>
-      </div>
-    </div>
+  <footer class="wrap-wide article-footer">
+    <span>© 2026 𝐸𝓉𝒽𝒶𝓃 · 𝒴𝒾</span>
+    <span>在工具与文字之间，搭一间自己的房子。</span>
   </footer>
-
-  <script src="../assets/main.js?v=fa03ab5c" defer></script>
 </body>
 </html>

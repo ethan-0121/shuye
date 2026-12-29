@@ -396,11 +396,11 @@ const MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
 
 function renderEntry(article) {
   return `              <li class="entry" data-cat="${article.category}" data-year="${article.date.slice(0, 4)}">
-                <a class="entry-row" href="writing/${encodeURIComponent(article.slug)}.html" target="_blank" rel="noopener">
+                <a class="entry-row" href="writing/${encodeURIComponent(article.slug)}.html">
                   <time class="entry-date">${article.date.slice(5).replace("-", ".")}</time>
                   <span class="entry-tag cat-${article.category}">${article.categoryLabel}</span>
                   <span class="entry-title">${escapeHtml(article.title)}</span>
-                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                  <span class="entry-arrow" aria-hidden="true">→</span>
                 </a>
               </li>`;
 }

@@ -1287,6 +1287,27 @@
       } catch (e) {}
       applyState(false); // 初始加载即执行月份折叠
 
+      /* 跨页带 hash 进入（如从文章页点「回到书页 / 关于我」）：直接落位，不走从顶部开始的长距离平滑滚动 */
+      function settleHashInstant() {
+        if (!window.location.hash || window.location.hash.length < 2) return;
+        var id = window.location.hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (e) {}
+        var target = document.getElementById(id);
+        if (!target) return;
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+        root.style.scrollBehavior = prev;
+      }
+      if (window.location.hash && window.location.hash.length > 1) {
+        settleHashInstant();
+        window.addEventListener("load", function () {
+          setTimeout(settleHashInstant, 0);
+          setTimeout(settleHashInstant, 250);
+        });
+      }
+
       /* 5. 复制邮箱 */
       var copyBtn = document.getElementById("copy-mail");
       if (copyBtn) {

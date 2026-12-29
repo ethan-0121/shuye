@@ -20,7 +20,7 @@ const ARTICLES_END = "<!-- ARTICLES:END -->";
 const CATEGORIES = {
   essay: { label: "随笔" },
   observation: { label: "观察" },
-  practice: { label: "实践" }
+  practice: { label: "教程" }
 };
 
 const CATEGORY_ALIASES = {
@@ -392,30 +392,95 @@ ${items}
 `;
 }
 
-function renderCard(article) {
-  const cover = article.cover
-    ? `\n            <span class="shelf-cover"><img src="${escapeHtml(article.cover)}" alt="${escapeHtml(article.coverAlt)}" loading="lazy" /></span>`
-    : "";
-  const itemClass = article.cover ? "shelf-item" : "shelf-item no-cover";
+const MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  return `        <li data-cat="${article.category}">
-          <a class="${itemClass}" href="writing/${encodeURIComponent(article.slug)}.html">${cover}
-            <div class="shelf-text">
-              <h3 class="shelf-item-title">${escapeHtml(article.title)}</h3>
-              <p class="shelf-summary">${escapeHtml(article.summary)}</p>
-              <p class="shelf-meta">
-                <span class="shelf-cat">${article.categoryLabel}</span>
-                <span class="sep">·</span>
-                <span>${article.dateDisplay}</span>
-                <span class="sep">·</span>
-                <span>约 ${article.reading} 分钟</span>
-                <span class="sep">·</span>
-                <span>${article.words} 字</span>
-              </p>
-            </div>
-            <span class="shelf-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>`;
+function renderEntry(article) {
+  return `              <li class="entry" data-cat="${article.category}" data-year="${article.date.slice(0, 4)}">
+                <a class="entry-row" href="writing/${encodeURIComponent(article.slug)}.html" target="_blank" rel="noopener">
+                  <time class="entry-date">${article.date.slice(5).replace("-", ".")}</time>
+                  <span class="entry-tag cat-${article.category}">${article.categoryLabel}</span>
+                  <span class="entry-title">${escapeHtml(article.title)}</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>`;
+}
+
+function renderTimeline(articles) {
+  const groups = [];
+  const byMonth = new Map();
+  for (const article of articles) {
+    const ym = article.date.slice(0, 7);
+    if (!byMonth.has(ym)) {
+      const group = { ym, items: [] };
+      byMonth.set(ym, group);
+      groups.push(group);
+    }
+    byMonth.get(ym).items.push(article);
+  }
+
+  return groups.map((group) => {
+    const [year, month] = group.ym.split("-");
+    const monthNum = Number(month);
+    const entries = group.items.map(renderEntry).join("\n");
+    return `            <section class="month-group" data-month="${year}.${month}" aria-label="${monthNum}月">
+              <h3 class="month-label"><span class="month-text">${monthNum} 月</span><small>${MONTH_EN[monthNum - 1]} · <span class="m-count">${group.items.length}</span> 篇</small></h3>
+              <ol class="entry-list">
+${entries}
+              </ol>
+            </section>`;
+  }).join("\n");
+}
+
+function setDataCount(html, key, value) {
+  const re = new RegExp(`(<span[^>]*data-cnt="${key}"[^>]*>)[^<]*(</span>)`);
+  return re.test(html) ? html.replace(re, (m, p1, p2) => `${p1}${value}${p2}`) : html;
+}
+
+function escapeXml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function toRfcDate(dateStr) {
+  return new Date(`${dateStr}T08:00:00+08:00`).toUTCString();
+}
+
+function renderRss(articles) {
+  const siteUrl = "https://ethanyi.me";
+  const items = articles.slice(0, 50).map((article) => {
+    const url = `${siteUrl}/writing/${encodeURIComponent(article.slug)}.html`;
+    const bodyHtml = `${article.leadHtml || ""}${article.contentHtml || ""}`
+      .replace(/src="\.\.\/assets\//g, `src="${siteUrl}/assets/`)
+      .replace(/src="assets\//g, `src="${siteUrl}/assets/`)
+      .replace(/\]\]>/g, "]]]]><![CDATA[>");
+    return `    <item>
+      <title>${escapeXml(article.title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <pubDate>${toRfcDate(article.date)}</pubDate>
+      <category>${escapeXml(article.categoryLabel)}</category>
+      <description>${escapeXml(article.summary)}</description>
+      <content:encoded><![CDATA[${bodyHtml}]]></content:encoded>
+    </item>`;
+  }).join("\n");
+
+  const lastBuildDate = articles.length ? toRfcDate(articles[0].date) : toRfcDate("2026-01-01");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>易 · Ethan 的个人站</title>
+    <link>${siteUrl}/</link>
+    <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
+    <description>还在学，也在做。学一点新东西，做一点新尝试。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+${items}
+  </channel>
+</rss>
+`;
 }
 
 async function main() {
@@ -558,11 +623,43 @@ async function main() {
     throw new Error("index.html 缺少 <!-- ARTICLES:START --> 或 <!-- ARTICLES:END --> 标记。");
   }
 
-  const indent = blockMatch[1] || "        ";
-  const cards = articles.map(renderCard).join("\n");
-  const replacement = `${indent}${ARTICLES_START}\n${cards}\n${indent}${ARTICLES_END}`;
-  const updatedIndex = indexHtml.replace(articleBlock, () => replacement);
+  const indent = blockMatch[1] || "            ";
+  const timeline = renderTimeline(articles);
+  const replacement = `${indent}${ARTICLES_START}\n${timeline}\n${indent}${ARTICLES_END}`;
+  let updatedIndex = indexHtml.replace(articleBlock, () => replacement);
+
+  const countBy = (cat) =>
+    cat === "all" ? articles.length : articles.filter((a) => a.category === cat).length;
+  updatedIndex = setDataCount(updatedIndex, "all", countBy("all"));
+  updatedIndex = setDataCount(updatedIndex, "essay", countBy("essay"));
+  updatedIndex = setDataCount(updatedIndex, "observation", countBy("observation"));
+  updatedIndex = setDataCount(updatedIndex, "practice", countBy("practice"));
+  updatedIndex = setDataCount(updatedIndex, "shelf-essay", `${countBy("essay")} 篇`);
+  updatedIndex = setDataCount(updatedIndex, "shelf-observation", `${countBy("observation")} 篇`);
+  updatedIndex = setDataCount(updatedIndex, "shelf-practice", `${countBy("practice")} 篇`);
+  updatedIndex = setDataCount(updatedIndex, "practice-text", countBy("practice"));
+
+  const years = [];
+  for (const a of articles) {
+    const y = a.date.slice(0, 4);
+    if (!years.includes(y)) years.push(y);
+  }
+  years.sort((a, b) => Number(b) - Number(a));
+  const defaultYear = years[0] || new Date().getFullYear().toString();
+  updatedIndex = updatedIndex.replace(/(<span[^>]*data-year-stamp[^>]*>)[^<]*(<\/span>)/, `$1${defaultYear}$2`);
+  const yearOptions = [
+    `            <button type="button" class="year-option" data-year="all" role="menuitemradio" aria-checked="false"><span>全部年份</span></button>`,
+    ...years.map((y, i) => `            <button type="button" class="year-option${i === 0 ? " is-active" : ""}" data-year="${y}" role="menuitemradio" aria-checked="${i === 0}"><span>${y}</span></button>`)
+  ].join("\n");
+  updatedIndex = updatedIndex.replace(
+    /(<!-- YEARS:START -->\n)[\s\S]*?(\n\s*<!-- YEARS:END -->)/,
+    (m, p1, p2) => `${p1}${yearOptions}${p2}`
+  );
+  updatedIndex = updatedIndex.replace(/(<div class="year-count" id="visible-count">)[^<]*(<\/div>)/, `$1共 ${articles.length} 篇$2`);
+
   await fs.writeFile(INDEX_PATH, stampAssets(updatedIndex, version), "utf8");
+
+  await fs.writeFile(path.join(ROOT, "rss.xml"), renderRss(articles), "utf8");
 
   const aboutHtml = await fs.readFile(ABOUT_PATH, "utf8");
   const stampedAbout = stampAssets(aboutHtml, version);

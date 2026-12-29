@@ -3,196 +3,1297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ethan · 一个安静的角落</title>
-  <meta name="description" content="Ethan 的书页：写下时，思想才看见自己。随笔、观察、实践，不定期更新。" />
-  <meta name="theme-color" content="#f3eee2" />
+  <link rel="alternate" type="application/rss+xml" title="易 · Ethan 的个人站" href="https://ethanyi.me/rss.xml" />
+  <title>𝐸𝓉𝒽𝒶𝓃 · 𝒴𝒾 — 还在学，也在做</title>
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="assets/icon-32.png" sizes="32x32" />
   <link rel="icon" type="image/png" href="assets/icon-16.png" sizes="16x16" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/style.css?v=fa03ab5c" />
-  <script>document.documentElement.classList.add("js");</script>
-</head>
-<body>
-  <a class="skip-link" href="#main">跳到正文</a>
+  <style>
+    @font-face {
+      font-family: 'Zhi Mang Xing';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('assets/fonts/zhimangxing-quote.woff2') format('woff2');
+    }
+    :root {
+      --paper: #f8f5ef;
+      --surface: #fdfbf7;
+      --ink: #38352f;
+      --ink-soft: #57524a;
+      --muted: #79736a;
+      --accent: #2547e8;
+      --accent-hover: #1c36bd;
+      --accent-soft: #ebf0fe;
+      --accent-line: #d6e0fb;
+      --line: #e4ddd2;
+      --tag-bg: #f0ece5;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --sans: "Aptos", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    }
 
-  <header class="site-nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html">Ethan<span class="brand-dot">·</span><span class="brand-sub">易</span></a>
-      <nav class="nav-links" aria-label="页面导航">
-        <a class="nav-back" href="about.html">关于</a>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: clamp(1.2rem, 4vw, 2.4rem); }
+    section[id] { scroll-margin-top: 78px; }
+
+    /* ========== 吸顶导航：壁纸区透明白字，纸底区毛玻璃奶油底 ========== */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    .header-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 72px; gap: 1rem;
+    }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      text-decoration: none; color: #ffffff; font-weight: 600;
+      transition: color 0.25s;
+    }
+    .brand-avatar {
+      width: 0; height: 34px; opacity: 0; overflow: hidden;
+      border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      transition: width 0.25s var(--ease), opacity 0.25s;
+    }
+    .brand-text {
+      font-family: var(--serif); font-size: 1.32rem; letter-spacing: 0.03em;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+      transition: text-shadow 0.25s;
+    }
+    .main-nav { display: flex; align-items: center; gap: clamp(1.1rem, 3vw, 2.2rem); }
+    .main-nav a {
+      color: rgba(255, 255, 255, 0.92); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+      transition: color 0.2s;
+    }
+    .main-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+    .site-header.is-paper {
+      background: rgba(248, 245, 239, 0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--line);
+    }
+    .site-header.is-paper .brand-link { color: var(--ink); }
+    .site-header.is-paper .brand-text { text-shadow: none; }
+    .site-header.is-paper .brand-avatar { width: 34px; opacity: 1; }
+    .site-header.is-paper .main-nav a { color: var(--ink-soft); text-shadow: none; }
+    .site-header.is-paper .main-nav a:hover { color: var(--accent); }
+
+    /* ========== 首屏大屏壁纸（沿用 G 的参数） ========== */
+    .hero-banner {
+      position: relative;
+      height: 100vh; min-height: 600px;
+      overflow: hidden;
+      background: #1a2536;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 64% center;
+    }
+    .hero-mask {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10, 22, 44, 0.30) 0%, rgba(10, 22, 44, 0.10) 44%, rgba(10, 20, 38, 0.44) 78%, rgba(10, 20, 38, 0.66) 100%);
+    }
+    .banner-center {
+      position: relative; z-index: 4;
+      height: 100%;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+      text-align: left;
+      padding: 0 1.5rem clamp(5.6rem, 14vh, 8.5rem) clamp(2rem, 9vw, 8.5rem);
+    }
+    .banner-eyebrow {
+      font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.86); margin-bottom: 1rem;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    }
+    .banner-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5.2vw, 3.9rem);
+      font-weight: 900; line-height: 1.25; letter-spacing: 0.06em;
+      color: #ffffff; margin-bottom: 1.15rem;
+      text-shadow: 0 4px 28px rgba(10, 20, 40, 0.5);
+    }
+    .banner-title em { font-style: normal; color: #a8c8ff; }
+    .banner-motto {
+      font-family: var(--serif);
+      font-size: clamp(1.04rem, 1.75vw, 1.28rem);
+      color: rgba(255, 255, 255, 0.95); letter-spacing: 0.07em;
+      text-shadow: 0 2px 14px rgba(10, 20, 40, 0.45);
+      min-height: 1.7em;
+      display: flex; align-items: baseline; flex-wrap: wrap;
+    }
+    .motto-by {
+      font-size: 0.8em; color: rgba(255, 255, 255, 0.68);
+      margin-left: 0.75em; letter-spacing: 0.05em;
+    }
+    .type-cursor {
+      display: inline-block; width: 2px; height: 1.1em;
+      background: rgba(255, 255, 255, 0.85); margin-left: 4px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink { to { visibility: hidden; } }
+
+    .scroll-down {
+      position: absolute; left: 50%; bottom: 1.6rem; transform: translateX(-50%);
+      z-index: 5; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; text-decoration: none; font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .scroll-down:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* ========== 纸底通用 ========== */
+    .paper-body { background: var(--paper); position: relative; z-index: 2; }
+    .hairline { border: 0; border-top: 1px solid var(--line); }
+    .btn-solid {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.82rem 1.5rem; border-radius: 8px;
+      background: var(--accent); color: #ffffff;
+      font-size: 0.94rem; font-weight: 550; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(37, 71, 232, 0.16);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-solid:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-plain {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.94rem; font-weight: 550; color: var(--ink); text-decoration: none;
+      padding: 0.82rem 0.4rem;
+      transition: color 0.2s;
+    }
+    .btn-plain:hover { color: var(--accent); }
+
+    /* ========== 左文右图：个人介绍（参考尼采般地抒情骨架） ========== */
+    .about-section { padding-top: clamp(3.8rem, 7.5vw, 6rem); }
+    .about-grid {
+      display: grid; grid-template-columns: 1.06fr 0.94fr;
+      gap: clamp(2.2rem, 5.5vw, 4.5rem); align-items: center;
+    }
+    .about-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-size: 0.86rem; font-weight: 600; color: var(--accent);
+      letter-spacing: 0.04em; margin-bottom: 1.2rem;
+    }
+    .about-eyebrow::after {
+      content: ""; display: inline-block; width: 34px; height: 1px; background: var(--accent); opacity: 0.5;
+    }
+    .about-title {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5.8vw, 4.35rem);
+      font-weight: 600; line-height: 1.22; letter-spacing: 0.015em;
+      color: var(--ink);
+    }
+    .about-title .sep { font-size: 0.6em; color: var(--muted); font-weight: 400; vertical-align: middle; margin-inline: 0.1em; }
+    .about-title .accent-name { color: var(--accent); }
+    .about-sub {
+      font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.45rem);
+      font-weight: 600; color: var(--ink); margin-top: 1.1rem; letter-spacing: 0.02em;
+    }
+    .about-desc {
+      margin-top: 1rem; max-width: 520px;
+      font-size: 0.98rem; color: var(--ink-soft); line-height: 1.95;
+    }
+    .about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; margin-top: 2rem; }
+
+    .social-icons { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.8rem; flex-wrap: wrap; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--line);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--ink); text-decoration: none;
+      transition: color 0.18s, border-color 0.18s, background 0.18s;
+    }
+    .icon-btn:hover { color: var(--accent); border-color: var(--accent-line); background: #ffffff; }
+    .icon-btn .zi { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+
+    .about-photo { margin: 0; position: relative; }
+    .photo-frame {
+      position: relative; border-radius: 18px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line);
+      aspect-ratio: 4 / 4.7; cursor: pointer; outline: none;
+      box-shadow: 0 14px 36px rgba(56, 53, 47, 0.08);
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+    .photo-badge {
+      position: absolute; right: 16px; bottom: 16px; z-index: 2;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(253, 251, 247, 0.88); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 1rem; color: var(--ink);
+      transition: opacity 0.2s;
+    }
+    .who-popover {
+      position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 3;
+      background: rgba(253, 251, 247, 0.96);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 12px;
+      padding: 1.4rem 1.25rem;
+      box-shadow: 0 14px 34px rgba(56, 53, 47, 0.16);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .who-popover .who-quote {
+      font-family: 'Zhi Mang Xing', 'STXingkai', 'Kaiti SC', serif;
+      font-size: 1.24rem; font-weight: 400; color: var(--ink);
+      line-height: 2; letter-spacing: 0.04em;
+    }
+    .photo-frame:hover .who-popover,
+    .photo-frame:focus-within .who-popover,
+    .photo-frame.is-open .who-popover { opacity: 1; transform: translateY(0); }
+    .photo-frame:hover .photo-badge,
+    .photo-frame.is-open .photo-badge { opacity: 0; }
+
+    .photo-caption {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      margin-top: 0.95rem; padding-inline: 0.2rem;
+    }
+    .photo-caption strong { font-family: var(--serif); font-size: 0.96rem; font-weight: 600; color: var(--ink); }
+    .photo-caption span { font-size: 0.8rem; color: var(--muted); flex-shrink: 0; }
+
+    /* ========== 精选实践：参考「我的作品」上图下文大卡骨架 ========== */
+    .section-block { margin-top: clamp(3.8rem, 7vw, 5.6rem); padding-top: clamp(2.4rem, 4.5vw, 3.4rem); }
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 0.5rem 1.5rem; margin-bottom: 1.7rem;
+    }
+    .sec-head h2 {
+      font-family: var(--serif); font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+      font-weight: 500; letter-spacing: 0.02em; color: var(--ink);
+    }
+    .sec-link { font-size: 0.88rem; font-weight: 500; color: var(--accent); text-decoration: none; }
+    .sec-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem; }
+    .p-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden; text-decoration: none; display: flex; flex-direction: column;
+      transition: transform 0.25s var(--ease), border-color 0.2s, box-shadow 0.25s;
+    }
+    .p-card:hover {
+      transform: translateY(-3px); border-color: rgba(37, 71, 232, 0.32);
+      box-shadow: 0 14px 34px rgba(56, 53, 47, 0.06);
+    }
+    .p-art {
+      height: 252px; position: relative;
+      background-color: #f2efe8;
+      background-image: linear-gradient(#e6e0d4 1px, transparent 1px), linear-gradient(90deg, #e6e0d4 1px, transparent 1px);
+      background-size: 26px 26px;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.4rem 1.5rem;
+    }
+
+    /* 封面 1：浏览器 + 上线三步路径导图 */
+    .browser-mock {
+      width: 100%; max-width: 430px;
+      background: #ffffff; border: 1px solid #e4ddd2; border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(56, 53, 47, 0.08); overflow: hidden;
+    }
+    .bm-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 0.55rem 0.85rem; background: #faf8f4; border-bottom: 1px solid var(--line);
+    }
+    .bm-dots { display: flex; gap: 4px; }
+    .bm-dots i { width: 7px; height: 7px; border-radius: 50%; background: #d8d1c4; }
+    .bm-url {
+      flex: 1; background: #f0ece5; border-radius: 5px;
+      font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+      padding: 3px 10px; text-align: center;
+    }
+    .bm-steps { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 1.25rem 1rem; }
+    .bm-step { display: flex; flex-direction: column; gap: 3px; align-items: center; text-align: center; flex: 1; }
+    .bm-num { font-family: var(--mono); font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; }
+    .bm-name { font-size: 0.84rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .bm-arrow { color: var(--accent); font-size: 0.95rem; font-weight: 600; flex-shrink: 0; }
+
+    /* 封面 2：手机 ⇄ 电脑局域网互传图解 */
+    .lan-mock { width: 100%; max-width: 430px; display: flex; flex-direction: column; align-items: center; gap: 0.85rem; }
+    .lan-pill {
+      background: #ffffff; border: 1px solid var(--accent-line); color: var(--accent);
+      font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 0.2rem 0.8rem;
+      box-shadow: 0 2px 8px rgba(37, 71, 232, 0.06);
+    }
+    .lan-devices { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; width: 100%; }
+    .dev-box {
+      background: #ffffff; border: 1px solid #e4ddd2; border-radius: 10px;
+      padding: 0.8rem 0.95rem; display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+      box-shadow: 0 6px 16px rgba(56, 53, 47, 0.05); flex: 1;
+    }
+    .dev-box svg { color: var(--ink); }
+    .dev-label { font-size: 0.8rem; font-weight: 650; color: var(--ink); }
+    .dev-sub { font-size: 0.68rem; color: var(--muted); }
+    .lan-mid { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 68px; }
+    .lan-mid .swap { font-size: 1.75rem; color: var(--accent); line-height: 1; font-weight: 600; }
+    .lan-mid small { font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
+    .lan-foot { font-size: 0.78rem; color: var(--muted); }
+
+    .p-body { padding: 1.45rem 1.65rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+    .p-meta { display: flex; align-items: center; gap: 0.65rem; font-size: 0.8rem; color: var(--muted); }
+    .p-tag {
+      color: var(--accent); background: var(--accent-soft);
+      font-size: 0.74rem; font-weight: 600; padding: 0.12rem 0.55rem; border-radius: 5px;
+    }
+    .p-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-top: 0.7rem; }
+    .p-card h3 {
+      font-family: var(--serif); font-size: 1.32rem; font-weight: 600;
+      line-height: 1.55; color: var(--ink); letter-spacing: 0.01em;
+    }
+    .p-card:hover h3 { color: var(--accent); }
+    .p-arrow {
+      flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--paper);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.95rem; margin-top: 2px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .p-card:hover .p-arrow { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .p-desc { margin-top: 0.7rem; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.85; }
+
+    /* ========== 书页：年份印章 + 月时间轴 + 右侧粘性栏 ========== */
+    .journal-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 1.2rem 2rem;
+    }
+    .journal-eyebrow {
+      font-family: var(--mono); font-size: 0.72rem; color: var(--accent);
+      letter-spacing: 0.18em; margin-bottom: 0.45rem;
+    }
+    .journal-title {
+      font-family: var(--serif); font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 500; color: var(--ink); letter-spacing: 0.02em;
+    }
+    .journal-sub { font-size: 0.94rem; color: var(--muted); margin-top: 0.4rem; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      padding: 0.36rem 0.95rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      color: var(--muted); font-size: 0.84rem; font-weight: 500;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .filter-btn:hover { color: var(--ink); border-color: #cfc5b5; }
+    .filter-btn.is-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .journal-grid {
+      margin-top: 2.2rem;
+      display: grid; grid-template-columns: 116px minmax(0, 1fr) 272px;
+      gap: 2.1rem; align-items: start;
+    }
+    .year-stamp { position: sticky; top: 104px; align-self: start; padding-top: 4px; }
+    .year-stamp small { display: block; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.2em; font-family: var(--mono); }
+    .year-picker { position: relative; display: inline-block; margin-top: 0.4rem; }
+    .year-toggle {
+      background: none; border: 0; padding: 0; cursor: pointer;
+      font-family: var(--serif); font-size: 2.95rem; font-weight: 500;
+      line-height: 1.15; letter-spacing: -0.04em; color: var(--ink);
+      display: inline-flex; align-items: baseline; gap: 0.32rem;
+    }
+    .year-toggle:hover { color: var(--accent); }
+    .year-toggle.is-all .year-stamp-num { font-size: 2.2rem; letter-spacing: 0; }
+    .year-caret { font-size: 0.95rem; color: var(--muted); letter-spacing: 0; transition: transform 0.2s ease, color 0.2s ease; }
+    .year-toggle[aria-expanded="true"] .year-caret { transform: rotate(180deg); color: var(--accent); }
+    .year-menu {
+      position: absolute; top: calc(100% + 8px); left: 0; min-width: 142px; z-index: 40;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 0.35rem; box-shadow: 0 12px 30px rgba(56, 53, 47, 0.14);
+    }
+    .year-menu[hidden] { display: none; }
+    .year-option {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      background: none; border: 0; border-radius: 6px; padding: 0.44rem 0.65rem;
+      font-family: var(--serif); font-size: 0.98rem; color: var(--ink); cursor: pointer; text-align: left;
+    }
+    .year-option:hover { background: var(--accent-soft); color: var(--accent); }
+    .year-option.is-active { color: var(--accent); font-weight: 600; }
+    .year-option.is-active::after { content: "✓"; font-size: 0.85rem; }
+    .year-count { font-size: 0.8rem; color: var(--muted); margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px solid var(--line); }
+
+    .timeline-more { margin-top: 0.6rem; padding-left: 4px; }
+    .timeline-more[hidden] { display: none; }
+    .more-btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+      padding: 0.48rem 1.1rem; font-family: var(--serif); font-size: 0.9rem;
+      color: var(--accent); cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .more-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .more-arrow { font-size: 0.9rem; transition: transform 0.2s ease; }
+    .more-btn[aria-expanded="true"] .more-arrow { transform: rotate(180deg); }
+
+    .month-group {
+      border-left: 1px solid var(--line);
+      padding: 0 0 1.8rem 1.5rem; position: relative;
+      margin-left: 4px;
+    }
+    .month-group:last-child { padding-bottom: 0.4rem; }
+    .month-label {
+      font-family: var(--serif); font-weight: 500; font-size: 1.45rem;
+      display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.5rem; position: relative;
+      color: var(--ink);
+    }
+    .month-label::before {
+      content: ""; position: absolute; left: -28px; top: 13px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 5px var(--paper);
+    }
+    .month-label small { font-family: var(--sans); font-weight: 400; font-size: 0.75rem; color: var(--muted); }
+    .entry-list { list-style: none; }
+    .entry-row {
+      display: flex; align-items: baseline; gap: 0.6rem;
+      padding: 0.62rem 0; text-decoration: none;
+    }
+    .entry-date { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .entry-tag {
+      font-size: 0.7rem; padding: 0.05rem 0.42rem; border-radius: 5px;
+      background: var(--tag-bg); color: var(--muted); flex-shrink: 0;
+    }
+    .entry-tag.cat-practice { background: var(--accent-soft); color: var(--accent); }
+    .entry-title {
+      font-family: var(--serif); font-size: 1.08rem; color: var(--ink);
+      line-height: 1.55; flex: 1; transition: color 0.16s;
+    }
+    .entry-row:hover .entry-title { color: var(--accent); }
+    .entry-arrow { color: var(--accent); font-size: 0.88rem; opacity: 0; flex-shrink: 0; transition: opacity 0.16s; }
+    .entry-row:hover .entry-arrow { opacity: 1; }
+    @media (hover: none) { .entry-arrow { opacity: 0.45; } }
+
+    .side-rail { position: sticky; top: 98px; display: flex; flex-direction: column; gap: 1.05rem; }
+    .rail-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 1.25rem 1.3rem;
+    }
+    .author-banner {
+      margin: -1.25rem -1.3rem 1rem;
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+      aspect-ratio: 2 / 1;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .author-banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .author-top { display: flex; align-items: center; gap: 0.8rem; }
+    .author-top img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+    .author-name { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; color: var(--ink); }
+    .author-sign { font-size: 0.78rem; color: var(--muted); margin-top: 1px; }
+    .author-icons { display: flex; gap: 0.45rem; margin-top: 0.95rem; }
+    .author-icons .icon-btn { width: 32px; height: 32px; border-radius: 7px; }
+    .author-mail {
+      display: inline-block; margin-top: 0.85rem; font-size: 0.82rem; font-weight: 600;
+      color: var(--accent); text-decoration: none;
+    }
+    .author-mail:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .note-learn { background: var(--accent-soft); border-color: var(--accent-line); }
+    .note-learn h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: 0.6rem; }
+    .note-learn p { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.95; }
+    .note-learn small { display: block; margin-top: 0.7rem; font-size: 0.72rem; color: var(--muted); text-align: right; }
+
+    .shelf-title { font-size: 0.78rem; color: var(--muted); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .shelf-row {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 0.5rem 0; background: none; border: 0; border-bottom: 1px solid #efeae1;
+      font-size: 0.88rem; color: var(--ink); text-align: left;
+      transition: color 0.15s;
+    }
+    .shelf-row:last-child { border-bottom: 0; }
+    .shelf-row span:last-child { font-size: 0.8rem; color: var(--muted); }
+    .shelf-row:hover, .shelf-row.is-active { color: var(--accent); }
+
+    /* ========== 联系与页脚 ========== */
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: center; }
+    .contact-eyebrow { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.18em; margin-bottom: 0.6rem; }
+    .contact-big {
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    button.contact-big { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: inherit; }
+    button.contact-big:hover { color: var(--accent); }
+    .contact-big:hover { color: var(--accent); }
+    .mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 1.1rem; }
+    .mail-addr { font-size: 1rem; color: var(--ink-soft); font-weight: 500; }
+    .copy-btn {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+      color: var(--ink-soft); font-size: 0.8rem; padding: 0.28rem 0.75rem;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .copy-btn:hover { color: var(--accent); border-color: var(--accent-line); }
+    .platform-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-top: 1.3rem; font-size: 0.9rem; }
+    .platform-links a { color: var(--ink-soft); text-decoration: none; }
+    .platform-links a:hover { color: var(--accent); }
+    .dy-note { font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; }
+
+    .qr-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 0.9rem 0.9rem 0.75rem; width: 182px; text-align: center;
+    }
+    .qr-card img { width: 160px; height: 160px; object-fit: cover; border-radius: 6px; }
+    .qr-card span { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 0.55rem; }
+
+    .site-footer {
+      margin-top: 3.6rem; border-top: 1px solid var(--line);
+      padding: 1.4rem 0 2.6rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1.5rem;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .site-footer a { color: var(--ink-soft); text-decoration: none; }
+    .site-footer a:hover { color: var(--accent); }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 1040px) {
+      .journal-grid { grid-template-columns: 96px minmax(0, 1fr); }
+      .side-rail {
+        grid-column: 2; position: static;
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem;
+      }
+      .year-toggle { font-size: 2.2rem; }
+    }
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.4rem; }
+      .photo-frame { max-height: 500px; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .qr-card { margin-inline: 0; }
+      .side-rail { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hide-sm { display: none; }
+      .header-inner { height: 62px; }
+      .brand-text { font-size: 1.15rem; }
+      .main-nav { gap: 1.1rem; }
+      .main-nav a { font-size: 0.84rem; }
+      .journal-grid { grid-template-columns: 1fr; }
+      .year-stamp { position: static; display: flex; align-items: baseline; gap: 0.8rem; padding-top: 0; }
+      .year-stamp small { display: none; }
+      .year-picker { margin-top: 0; }
+      .year-toggle { font-size: 1.9rem; margin: 0; }
+      .year-count { margin: 0; padding: 0; border: 0; }
+      .side-rail { grid-column: 1; margin-top: 0.6rem; }
+      .bm-steps { flex-direction: column; gap: 0.5rem; }
+      .bm-step { flex-direction: row; gap: 0.6rem; background: #faf8f4; padding: 0.4rem 0.8rem; border-radius: 6px; }
+      .bm-arrow { transform: rotate(90deg); line-height: 0.8; }
+      .p-art { height: auto; min-height: 236px; padding: 1.1rem 1rem; }
+      .bm-name { font-size: 0.8rem; }
+      .lan-mid { width: 54px; }
+      .entry-title { font-size: 1rem; }
+      .entry-tag { font-size: 0.66rem; }
+      .entry-date { font-size: 0.76rem; }
+      .photo-caption { flex-direction: column; gap: 0.2rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- 吸顶导航 -->
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="#top" aria-label="回到顶部">
+        <img class="brand-avatar" src="assets/images/avatar.jpg" alt="Ethan 头像" />
+        <span class="brand-text">𝐸𝓉𝒽𝒶𝓃 · 𝒴𝒾</span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a class="hide-sm" href="#about">关于我</a>
+        <a class="hide-sm" href="#practice">精选教程</a>
+        <a href="#book-pages">书页</a>
+        <a href="#contact">联系我</a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero wrap">
-      <p class="eyebrow animate-up">A quiet corner <span class="rule"></span> 2026</p>
-
-      <div class="hero-name animate-up" style="--d: .08s">
-        <div class="name-wrap">
-          <h1>Ethan</h1>
-          <svg class="scribble" viewBox="0 0 400 18" fill="none" aria-hidden="true">
-            <path d="M4 13C92 5 238 3 396 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M18 16C118 10 246 9 352 12" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45" />
-          </svg>
-        </div>
-        <span class="seal" aria-hidden="true"></span>
-      </div>
-
-      <p class="lede animate-up" style="--d: .16s">这里放我正在做的事，<br />和一些还没想清楚的问题。</p>
-
-      <div class="hero-meta animate-up" style="--d: .24s">
-        <span>中国</span>
-        <span class="sep">·</span>
-        <span>不定期更新</span>
-      </div>
-
-      <p class="hero-inscription animate-up" style="--d: .28s">写下时，思想才看见自己！</p>
-
-      <a class="scroll-cue animate-up" href="#book-pages" style="--d: .32s">看看书页 <span class="scroll-arrow" aria-hidden="true">↓</span></a>
-    </section>
-
-    <section class="shelf wrap" id="book-pages" aria-labelledby="shelf-title">
-      <div class="shelf-head reveal">
-        <h2 class="shelf-title" id="shelf-title">书页</h2>
-        <nav class="shelf-cats" aria-label="书页分类">
-          <button class="cat is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
-          <button class="cat" type="button" data-filter="essay" aria-pressed="false">随笔</button>
-          <button class="cat" type="button" data-filter="observation" aria-pressed="false">观察</button>
-          <button class="cat" type="button" data-filter="practice" aria-pressed="false">实践</button>
-        </nav>
-      </div>
-
-      <ul class="shelf-list reveal" id="shelf-list">
-        <!-- ARTICLES:START -->
-        <li data-cat="practice">
-          <a class="shelf-item no-cover" href="writing/Building-a-Personal-Website.html">
-            <div class="shelf-text">
-              <h3 class="shelf-item-title">从零上线个人静态小站：本地文件到公开网址完整鼠标操作教程</h3>
-              <p class="shelf-summary">如果你也想拥有一个属于自己的静态网页，不管是用来展示作品，还是单纯写字记录，都可以看看我的这套方法。</p>
-              <p class="shelf-meta">
-                <span class="shelf-cat">实践</span>
-                <span class="sep">·</span>
-                <span>2026.10.23</span>
-                <span class="sep">·</span>
-                <span>约 9 分钟</span>
-                <span class="sep">·</span>
-                <span>3771 字</span>
-              </p>
-            </div>
-            <span class="shelf-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li data-cat="observation">
-          <a class="shelf-item no-cover" href="writing/ai-graduation-unemployment.html">
-            <div class="shelf-text">
-              <h3 class="shelf-item-title">AI 时代的“毕业即失业”</h3>
-              <p class="shelf-summary">AI 时代的“毕业即失业”，不是一场裁员潮，而是一扇正在关上的门。</p>
-              <p class="shelf-meta">
-                <span class="shelf-cat">观察</span>
-                <span class="sep">·</span>
-                <span>2026.10.21</span>
-                <span class="sep">·</span>
-                <span>约 6 分钟</span>
-                <span class="sep">·</span>
-                <span>2401 字</span>
-              </p>
-            </div>
-            <span class="shelf-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li data-cat="essay">
-          <a class="shelf-item no-cover" href="writing/write-it-down-first.html">
-            <div class="shelf-text">
-              <h3 class="shelf-item-title">先写下来再说</h3>
-              <p class="shelf-summary">很多事不是想清楚了才开始，而是开始了才慢慢清楚。</p>
-              <p class="shelf-meta">
-                <span class="shelf-cat">随笔</span>
-                <span class="sep">·</span>
-                <span>2026.10.20</span>
-                <span class="sep">·</span>
-                <span>约 1 分钟</span>
-                <span class="sep">·</span>
-                <span>284 字</span>
-              </p>
-            </div>
-            <span class="shelf-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li data-cat="essay">
-          <a class="shelf-item no-cover" href="writing/anchor-from-ten-years-ago.html">
-            <div class="shelf-text">
-              <h3 class="shelf-item-title">十年前投下的锚</h3>
-              <p class="shelf-summary">十年前随手写下的一段话，在时间里长成了一面镜子。</p>
-              <p class="shelf-meta">
-                <span class="shelf-cat">随笔</span>
-                <span class="sep">·</span>
-                <span>2026.10.18</span>
-                <span class="sep">·</span>
-                <span>约 1 分钟</span>
-                <span class="sep">·</span>
-                <span>384 字</span>
-              </p>
-            </div>
-            <span class="shelf-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li data-cat="essay">
-          <a class="shelf-item no-cover" href="writing/together-but-apart.html">
-            <div class="shelf-text">
-              <h3 class="shelf-item-title">相依为命，却各自为营</h3>
-              <p class="shelf-summary">靠得很近，却各自是一座孤岛。大家挤在一处取暖，盔甲却从未卸下。</p>
-              <p class="shelf-meta">
-                <span class="shelf-cat">随笔</span>
-                <span class="sep">·</span>
-                <span>2026.10.14</span>
-                <span class="sep">·</span>
-                <span>约 1 分钟</span>
-                <span class="sep">·</span>
-                <span>284 字</span>
-              </p>
-            </div>
-            <span class="shelf-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li data-cat="essay">
-          <a class="shelf-item no-cover" href="writing/why-a-personal-site.html">
-            <div class="shelf-text">
-              <h3 class="shelf-item-title">为什么还是想有一个自己的网站</h3>
-              <p class="shelf-summary">平台提供的是位置，不是房子。自己的网站，是一张可以自己摆东西的桌子。</p>
-              <p class="shelf-meta">
-                <span class="shelf-cat">随笔</span>
-                <span class="sep">·</span>
-                <span>2026.10.12</span>
-                <span class="sep">·</span>
-                <span>约 1 分钟</span>
-                <span class="sep">·</span>
-                <span>333 字</span>
-              </p>
-            </div>
-            <span class="shelf-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <!-- ARTICLES:END -->
-      </ul>
-
-      <p class="shelf-empty" id="shelf-empty" hidden>还没有书页。</p>
-
-      <button class="shelf-more" type="button" aria-controls="shelf-list" hidden>展开更多 <span aria-hidden="true">↓</span></button>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© 2026 Ethan</p>
-      <div class="footer-note">
-        <p>人是闲的 · 纸是暖的，字是慢的</p>
-        <p class="footer-mail">写信 · <a href="mailto:wosqinyi@qq.com">wosqinyi@qq.com</a></p>
-      </div>
+  <!-- 第一屏：满屏壁纸 + 一句话 -->
+  <section class="hero-banner" aria-label="首屏壁纸">
+    <img class="hero-bg" src="assets/images/banner-cabin.jpg" alt="暮色云海山脊上一间亮着暖灯的小木屋" />
+    <div class="hero-mask" aria-hidden="true"></div>
+    <div class="banner-center">
+      <p class="banner-eyebrow">PERSONAL SITE · 个人主页</p>
+      <p class="banner-title">还在<em>学</em>，也在做。</p>
+      <p class="banner-motto" aria-label="人须在事上磨，方立得住。—— 王阳明"><span id="type-text">人须在事上磨，方立得住。</span><span class="type-cursor" aria-hidden="true"></span><span class="motto-by" id="motto-by">—— 王阳明</span></p>
     </div>
-  </footer>
+    <a class="scroll-down" href="#about" aria-label="向下滚动了解我">↓</a>
+  </section>
 
-  <script src="assets/main.js?v=fa03ab5c" defer></script>
+  <div class="paper-body">
+    <main>
+      <!-- 左文右图：个人介绍 -->
+      <section id="about" class="about-section wrap" aria-label="个人介绍">
+        <div class="about-grid">
+          <div>
+            <p class="about-eyebrow">你好，我是 𝐸𝓉𝒽𝒶𝓃</p>
+            <h1 class="about-title">𝐸𝓉𝒽𝒶𝓃<span class="sep">·</span><span class="accent-name">𝒴𝒾</span></h1>
+            <p class="about-sub">一个还在学、也一直在做的人。</p>
+            <p class="about-desc">学一点新东西，做一点新尝试，把不明白的慢慢弄明白，把想明白的，慢慢写下来。</p>
+            <div class="about-actions">
+              <a class="btn-solid" href="#practice">看看精选教程 <span aria-hidden="true">↓</span></a>
+              <a class="btn-plain" href="#book-pages">翻开书页 <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="social-icons" aria-label="我的社交账号">
+              <a class="icon-btn" href="https://github.com/ethan-0121/shuye" target="_blank" rel="me noopener" title="GitHub" aria-label="GitHub">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.5v-2.17c-3.2.7-3.88-1.38-3.88-1.38-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .27.2.63.8.52A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+              <a class="icon-btn" href="https://x.com/Yi920224" target="_blank" rel="me noopener" title="X" aria-label="X">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a class="icon-btn" href="https://www.douyin.com/user/self" target="_blank" rel="me noopener" title="抖音" aria-label="抖音"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+              <a class="icon-btn" href="https://www.xiaohongshu.com/user/profile/64abec57000000001c02be5a" target="_blank" rel="me noopener" title="小红书" aria-label="小红书"><span class="zi">红</span></a>
+              <a class="icon-btn" href="mailto:wosqinyi@qq.com" title="发邮件给我" aria-label="邮箱"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+            </div>
+          </div>
+
+          <figure class="about-photo">
+            <div class="photo-frame" id="photo-frame" tabindex="0" aria-label="个人照片，鼠标悬停或点按查看我是谁">
+              <img src="assets/images/portrait-side.jpg" alt="Ethan 在山道途中的仰拍照片" />
+              <span class="photo-badge" aria-hidden="true">i</span>
+              <div class="who-popover" role="note" aria-label="座右铭">
+                <p class="who-quote">世界上只有一种英雄主义<br />就是认清生活真相之后，依然热爱生活。</p>
+              </div>
+            </div>
+            <figcaption class="photo-caption">
+              <strong>“不积小流，无以成江海”</strong>
+              <span>慢慢写，慢慢攒。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 精选实践：上图下文两张大卡 -->
+      <section id="practice" class="section-block wrap" aria-labelledby="practice-title">
+        <hr class="hairline" style="margin-bottom: 2.4rem;" />
+        <div class="sec-head">
+          <h2 id="practice-title">精选教程</h2>
+          <a class="sec-link" href="#book-pages">书页里共 <span data-cnt="practice-text">2</span> 篇教程，下面按时间也能找到 ↓</a>
+        </div>
+
+        <div class="practice-grid">
+          <!-- 实践 1 -->
+          <a class="p-card" href="writing/Building-a-Personal-Website.html" target="_blank" rel="noopener">
+            <div class="p-art" aria-label="上线流程路径示意图">
+              <div class="browser-mock">
+                <div class="bm-bar">
+                  <div class="bm-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <div class="bm-url">https://ethanyi.me</div>
+                </div>
+                <div class="bm-steps">
+                  <div class="bm-step"><span class="bm-num">STEP 01</span><span class="bm-name">本地写好页面</span></div>
+                  <span class="bm-arrow" aria-hidden="true">→</span>
+                  <div class="bm-step"><span class="bm-num">STEP 02</span><span class="bm-name">推上 GitHub</span></div>
+                  <span class="bm-arrow" aria-hidden="true">→</span>
+                  <div class="bm-step"><span class="bm-num">STEP 03</span><span class="bm-name">公开网址上线</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="p-tag">实践</span><span>2026.10.23 · 3657 字 · 约 9 分钟</span></div>
+              <div class="p-title-row">
+                <h3>从零上线个人静态小站：本地文件到公开网址完整鼠标操作教程</h3>
+                <span class="p-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="p-desc">如果你也想拥有一个属于自己的静态网页，不管是用来展示作品，还是单纯写字记录，都可以看看这套跟着点鼠标就能做完的方法。</p>
+            </div>
+          </a>
+
+          <!-- 实践 2 -->
+          <a class="p-card" href="writing/localsend.html" target="_blank" rel="noopener">
+            <div class="p-art" aria-label="局域网互传路径示意图">
+              <div class="lan-mock">
+                <span class="lan-pill">LocalSend · 免费开源工具</span>
+                <div class="lan-devices">
+                  <div class="dev-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+                    <span class="dev-label">手机 / 平板</span>
+                    <span class="dev-sub">iPhone · Android · iPad</span>
+                  </div>
+                  <div class="lan-mid">
+                    <span class="swap" aria-hidden="true">⇄</span>
+                    <small>同一 Wi-Fi</small>
+                  </div>
+                  <div class="dev-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20"/></svg>
+                    <span class="dev-label">电脑</span>
+                    <span class="dev-sub">Windows · macOS · Linux</span>
+                  </div>
+                </div>
+                <p class="lan-foot">不注册账号 · 不经云端中转</p>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="p-tag">实践</span><span>2026.11.04 · 242 字 · 约 1 分钟</span></div>
+              <div class="p-title-row">
+                <h3>手机和电脑互传文件，还在用微信发给自己？</h3>
+                <span class="p-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="p-desc">iPhone、安卓、Windows、Mac 混着用，传几个文件不用先登录发消息再下载：LocalSend 让不同设备在同一 Wi-Fi 下直接互传。</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 书页：年份印章 + 月时间轴 + 右栏 -->
+      <section id="book-pages" class="section-block wrap" aria-labelledby="book-title">
+        <hr class="hairline" style="margin-bottom: 2.4rem;" />
+        <div class="journal-head">
+          <div>
+            <p class="journal-eyebrow">THE BOOK PAGES</p>
+            <h2 class="journal-title" id="book-title">书页</h2>
+            <p class="journal-sub">做成的事、看见的变化、想明白一点的念头。</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="按分类筛选文章">
+            <button type="button" class="filter-btn is-active" data-filter="all">全部 <span data-cnt="all">26</span></button>
+            <button type="button" class="filter-btn" data-filter="essay">随笔 <span data-cnt="essay">9</span></button>
+            <button type="button" class="filter-btn" data-filter="observation">观察 <span data-cnt="observation">15</span></button>
+            <button type="button" class="filter-btn" data-filter="practice">教程 <span data-cnt="practice">2</span></button>
+          </div>
+        </div>
+
+        <div class="journal-grid">
+          <aside class="year-stamp" aria-label="年份筛选">
+            <small>YEAR</small>
+            <div class="year-picker" id="year-picker">
+              <button type="button" class="year-toggle" id="year-toggle" aria-haspopup="true" aria-expanded="false" title="点击选择年份">
+                <span data-year-stamp>2026</span><span class="year-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="year-menu" id="year-menu" role="menu" hidden>
+                <!-- YEARS:START -->
+            <button type="button" class="year-option" data-year="all" role="menuitemradio" aria-checked="false"><span>全部年份</span></button>
+            <button type="button" class="year-option is-active" data-year="2026" role="menuitemradio" aria-checked="true"><span>2026</span></button>
+                <!-- YEARS:END -->
+              </div>
+            </div>
+            <div class="year-count" id="visible-count">共 26 篇</div>
+          </aside>
+
+          <div class="timeline" id="timeline">
+            <!-- ARTICLES:START -->
+            <section class="month-group" data-month="2026.12" aria-label="12月">
+              <h3 class="month-label"><span class="month-text">12 月</span><small>Dec · <span class="m-count">4</span> 篇</small></h3>
+              <ol class="entry-list">
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/qumei.html" target="_blank" rel="noopener">
+                  <time class="entry-date">12.08</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">3 个顶尖 AI 模型，自主开店77全军覆没</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="essay" data-year="2026">
+                <a class="entry-row" href="writing/mendian.html" target="_blank" rel="noopener">
+                  <time class="entry-date">12.07</time>
+                  <span class="entry-tag cat-essay">随笔</span>
+                  <span class="entry-title">门店</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="essay" data-year="2026">
+                <a class="entry-row" href="writing/qingxu.html" target="_blank" rel="noopener">
+                  <time class="entry-date">12.02</time>
+                  <span class="entry-tag cat-essay">随笔</span>
+                  <span class="entry-title">不挑时候的情绪</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="essay" data-year="2026">
+                <a class="entry-row" href="writing/shengdianmoshi.html" target="_blank" rel="noopener">
+                  <time class="entry-date">12.01</time>
+                  <span class="entry-tag cat-essay">随笔</span>
+                  <span class="entry-title">我们悄悄把生活调成了省电模式</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              </ol>
+            </section>
+            <section class="month-group" data-month="2026.11" aria-label="11月">
+              <h3 class="month-label"><span class="month-text">11 月</span><small>Nov · <span class="m-count">15</span> 篇</small></h3>
+              <ol class="entry-list">
+              <li class="entry" data-cat="essay" data-year="2026">
+                <a class="entry-row" href="writing/jueze.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.29</time>
+                  <span class="entry-tag cat-essay">随笔</span>
+                  <span class="entry-title">宁愿等事情自己烂掉，也不愿亲手画上句号</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/daode.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.27</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">你以为自己善良，可能只是还没遇到考验</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/yunqi.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.26</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">你深信不疑的&quot;经验&quot;，可能只是运气好</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/jihui.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.23</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">你不是没看到机会，你只是每次都没迈出去</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/zongjie.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.18</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">我本以为，今年又会和去年一样</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/zhongjusiwei.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.13</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">十年后，你一定比现在老十岁</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/318.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.11</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">我们明明只有这一生，却总把想过的生活留到以后</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/huiyi.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.10</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">那家店关门了，可我已经很久没去了</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/xinxi.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.09</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">楚门为什么不敢出海</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/vip.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.08</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">吃顿饭，为什么还要注册会员</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/%E5%85%B3%E7%B3%BB%E5%A5%91%E7%BA%A6.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.07</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">东西坏了，是修一下还是换新</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/chengben.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.06</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">为了省十几块钱，花了一个下午</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/Favorites.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.05</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">稍后再看，到底是哪一天</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="practice" data-year="2026">
+                <a class="entry-row" href="writing/localsend.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.04</time>
+                  <span class="entry-tag cat-practice">教程</span>
+                  <span class="entry-title">手机和电脑互传文件，还在用微信发给自己</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/shiye.html" target="_blank" rel="noopener">
+                  <time class="entry-date">11.01</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">其实，你远比你想的更重要</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              </ol>
+            </section>
+            <section class="month-group" data-month="2026.10" aria-label="10月">
+              <h3 class="month-label"><span class="month-text">10 月</span><small>Oct · <span class="m-count">7</span> 篇</small></h3>
+              <ol class="entry-list">
+              <li class="entry" data-cat="essay" data-year="2026">
+                <a class="entry-row" href="writing/yinzhang.html" target="_blank" rel="noopener">
+                  <time class="entry-date">10.24</time>
+                  <span class="entry-tag cat-essay">随笔</span>
+                  <span class="entry-title">为什么把「易」当成网站图标</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="practice" data-year="2026">
+                <a class="entry-row" href="writing/Building-a-Personal-Website.html" target="_blank" rel="noopener">
+                  <time class="entry-date">10.23</time>
+                  <span class="entry-tag cat-practice">教程</span>
+                  <span class="entry-title">从零上线个人静态小站：本地文件到公开网址完整鼠标操作教程</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="observation" data-year="2026">
+                <a class="entry-row" href="writing/ai-graduation-unemployment.html" target="_blank" rel="noopener">
+                  <time class="entry-date">10.21</time>
+                  <span class="entry-tag cat-observation">观察</span>
+                  <span class="entry-title">AI 时代的“毕业即失业”</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="essay" data-year="2026">
+                <a class="entry-row" href="writing/write-it-down-first.html" target="_blank" rel="noopener">
+                  <time class="entry-date">10.20</time>
+                  <span class="entry-tag cat-essay">随笔</span>
+                  <span class="entry-title">先写下来再说</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="essay" data-year="2026">
+                <a class="entry-row" href="writing/anchor-from-ten-years-ago.html" target="_blank" rel="noopener">
+                  <time class="entry-date">10.18</time>
+                  <span class="entry-tag cat-essay">随笔</span>
+                  <span class="entry-title">十年前投下的锚</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="essay" data-year="2026">
+                <a class="entry-row" href="writing/together-but-apart.html" target="_blank" rel="noopener">
+                  <time class="entry-date">10.14</time>
+                  <span class="entry-tag cat-essay">随笔</span>
+                  <span class="entry-title">相依为命，却各自为营</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li class="entry" data-cat="essay" data-year="2026">
+                <a class="entry-row" href="writing/why-a-personal-site.html" target="_blank" rel="noopener">
+                  <time class="entry-date">10.12</time>
+                  <span class="entry-tag cat-essay">随笔</span>
+                  <span class="entry-title">为什么还是想有一个自己的网站</span>
+                  <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              </ol>
+            </section>
+            <!-- ARTICLES:END -->
+            <div class="timeline-more" id="timeline-more" hidden>
+              <button type="button" class="more-btn" id="more-btn" aria-expanded="false">
+                <span id="more-label">展开更多</span><span class="more-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="side-rail" aria-label="作者与分类侧栏">
+            <div class="rail-card" style="overflow: hidden;">
+              <div class="author-banner"><img src="assets/images/rail-book.jpg" alt="窗台上的书、钢笔与热茶，窗外是远山" loading="lazy" /></div>
+              <div class="author-top">
+                <img src="assets/images/avatar.jpg" alt="Ethan 头像" />
+                <div>
+                  <div class="author-name">𝐸𝓉𝒽𝒶𝓃 · 𝒴𝒾</div>
+                  <div class="author-sign">还在学，也一直在做。</div>
+                </div>
+              </div>
+              <div class="author-icons">
+                <a class="icon-btn" href="https://github.com/ethan-0121/shuye" target="_blank" rel="me noopener" title="GitHub" aria-label="GitHub">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.5v-2.17c-3.2.7-3.88-1.38-3.88-1.38-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .27.2.63.8.52A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+                <a class="icon-btn" href="https://x.com/Yi920224" target="_blank" rel="me noopener" title="X" aria-label="X">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a class="icon-btn" href="https://www.douyin.com/user/self" target="_blank" rel="me noopener" title="抖音" aria-label="抖音"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+                <a class="icon-btn" href="https://www.xiaohongshu.com/user/profile/64abec57000000001c02be5a" target="_blank" rel="me noopener" title="小红书" aria-label="小红书"><span class="zi" style="font-size:0.85rem">红</span></a>
+                <a class="icon-btn" href="mailto:wosqinyi@qq.com" title="发邮件给我" aria-label="邮箱"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+              </div>
+              <a class="author-mail" href="mailto:wosqinyi@qq.com">写信给我 ↗</a>
+            </div>
+
+            <div class="rail-card note-learn">
+              <h3>在学什么</h3>
+              <p>还在学。学怎么用好新工具，也学怎么把普通的事做好。学到的、做成的，都会陆续写进书页里。</p>
+              <small>更新于 2026.12</small>
+            </div>
+
+            <div class="rail-card">
+              <p class="shelf-title">分类书架</p>
+              <button type="button" class="shelf-row" data-filter="essay"><span>随笔</span><span data-cnt="shelf-essay">9 篇</span></button>
+              <button type="button" class="shelf-row" data-filter="observation"><span>观察</span><span data-cnt="shelf-observation">15 篇</span></button>
+              <button type="button" class="shelf-row" data-filter="practice"><span>教程</span><span data-cnt="shelf-practice">2 篇</span></button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 联系我 -->
+      <section id="contact" class="section-block wrap" aria-labelledby="contact-label">
+        <hr class="hairline" style="margin-bottom: 2.8rem;" />
+        <div class="contact-grid">
+          <div>
+            <p class="contact-eyebrow" id="contact-label">GET IN TOUCH</p>
+            <a class="contact-big" href="mailto:wosqinyi@qq.com">来信请寄这里 ↗</a>
+            <div class="mail-row">
+              <span class="mail-addr">wosqinyi@qq.com</span>
+              <button type="button" class="copy-btn" id="copy-mail">复制邮箱</button>
+            </div>
+            <div class="platform-links">
+              <a href="https://x.com/Yi920224" target="_blank" rel="me noopener">X ↗</a>
+              <a href="https://github.com/ethan-0121/shuye" target="_blank" rel="me noopener">GitHub ↗</a>
+              <a href="https://www.douyin.com/user/self" target="_blank" rel="me noopener">抖音 ↗</a>
+              <a href="https://www.xiaohongshu.com/user/profile/64abec57000000001c02be5a" target="_blank" rel="me noopener">小红书 ↗</a>
+              <a href="rss.xml" target="_blank" rel="noopener">RSS ↗</a>
+            </div>
+          </div>
+          <div class="qr-card">
+            <img src="assets/images/wechat-official-account.jpg" alt="微信公众号二维码" loading="lazy" />
+            <span>公众号 · 扫码找到我</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap site-footer">
+      <span>© 2026 𝐸𝓉𝒽𝒶𝓃 · 𝒴𝒾</span>
+      <span>在工具与文字之间，搭一间自己的房子。</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. 吸顶导航滚入纸底后换浅色底 */
+      var header = document.getElementById("site-header");
+      var about = document.getElementById("about");
+      function syncHeader() {
+        var limit = about.getBoundingClientRect().top + window.scrollY - 96;
+        header.classList.toggle("is-paper", window.scrollY >= limit);
+      }
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      window.addEventListener("resize", syncHeader);
+      syncHeader();
+
+      /* 2. 打字机：格言完整展示后逐字消失再出现 */
+      var el = document.getElementById("type-text");
+      var byEl = document.getElementById("motto-by");
+      var phrase = "人须在事上磨，方立得住。";
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (el && !reduceMotion) {
+        var pos = phrase.length, deleting = false;
+        function tick() {
+          if (!deleting) {
+            pos++;
+            el.textContent = phrase.slice(0, pos);
+            if (byEl) byEl.style.opacity = pos >= phrase.length ? "1" : "0";
+            if (pos >= phrase.length) { deleting = true; setTimeout(tick, 3800); return; }
+            setTimeout(tick, 130);
+          } else {
+            pos--;
+            el.textContent = phrase.slice(0, pos);
+            if (byEl && pos < phrase.length) byEl.style.opacity = "0";
+            if (pos <= 0) { deleting = false; setTimeout(tick, 700); return; }
+            setTimeout(tick, 55);
+          }
+        }
+        if (byEl) { byEl.style.transition = "opacity 0.4s ease"; byEl.style.opacity = "1"; }
+        setTimeout(tick, 3800);
+      }
+
+      /* 3. 大图浮层：点击切换（兼顾触屏） */
+      var frame = document.getElementById("photo-frame");
+      if (frame) {
+        frame.addEventListener("click", function (e) {
+          e.stopPropagation();
+          frame.classList.toggle("is-open");
+        });
+        frame.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); frame.classList.toggle("is-open"); }
+          if (e.key === "Escape") { frame.classList.remove("is-open"); }
+        });
+        document.addEventListener("click", function () { frame.classList.remove("is-open"); });
+      }
+
+      /* 4. 书页分类 + 年份组合筛选 */
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+      var shelfRows = Array.prototype.slice.call(document.querySelectorAll(".shelf-row"));
+      var entries = Array.prototype.slice.call(document.querySelectorAll(".entry"));
+      var groups = Array.prototype.slice.call(document.querySelectorAll(".month-group"));
+      var countEl = document.getElementById("visible-count");
+
+      var curCat = "all";
+      var curYear = "all";
+      var expandedAll = false;
+      var moreWrap = document.getElementById("timeline-more");
+      var moreBtn = document.getElementById("more-btn");
+      var moreLabel = document.getElementById("more-label");
+      var yearToggle = document.getElementById("year-toggle");
+      var yearMenu = document.getElementById("year-menu");
+      var yearLabel = yearToggle ? yearToggle.querySelector("[data-year-stamp]") : null;
+      var yearOptions = Array.prototype.slice.call(document.querySelectorAll(".year-option"));
+      if (yearOptions.length) {
+        for (var i = 0; i < yearOptions.length; i++) {
+          if (yearOptions[i].classList.contains("is-active")) { curYear = yearOptions[i].getAttribute("data-year"); break; }
+        }
+      }
+
+      function applyState(fromShelf) {
+        filterBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-filter") === curCat); });
+        shelfRows.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-filter") === curCat); });
+        var n = 0;
+        entries.forEach(function (li) {
+          var catOk = curCat === "all" || li.getAttribute("data-cat") === curCat;
+          var yrOk = curYear === "all" || li.getAttribute("data-year") === curYear;
+          var show = catOk && yrOk;
+          li.style.display = show ? "" : "none";
+          if (show) n++;
+        });
+        var MIN_OPEN_MONTHS = 2;   // 至少展开最近 2 个月
+        var MIN_OPEN_ENTRIES = 10; // 且露出篇数至少凑够 10 篇（按整月往下补，不切断单月）
+        var nonEmptyGroups = [];
+        groups.forEach(function (g) {
+          var vis = Array.prototype.filter.call(g.querySelectorAll(".entry"), function (li) { return li.style.display !== "none"; });
+          g._visCount = vis.length;
+          if (vis.length) nonEmptyGroups.push(g);
+        });
+        var openLimit = 0, acc = 0;
+        for (var gi = 0; gi < nonEmptyGroups.length; gi++) {
+          acc += nonEmptyGroups[gi]._visCount;
+          openLimit = gi + 1;
+          if (openLimit >= MIN_OPEN_MONTHS && acc >= MIN_OPEN_ENTRIES) break;
+        }
+        var canCollapse = openLimit < nonEmptyGroups.length;
+        var hiddenCount = 0;
+        nonEmptyGroups.forEach(function (g, idx) {
+          var keepOpen = !canCollapse || expandedAll || idx < openLimit;
+          if (!keepOpen) hiddenCount += g._visCount;
+          g.style.display = keepOpen ? "" : "none";
+          var mc = g.querySelector(".m-count");
+          if (mc) mc.textContent = g._visCount;
+        });
+        groups.forEach(function (g) {
+          if (nonEmptyGroups.indexOf(g) === -1) g.style.display = "none";
+        });
+        if (moreWrap) {
+          moreWrap.hidden = !canCollapse;
+          if (canCollapse && moreLabel && moreBtn) {
+            moreLabel.textContent = expandedAll ? "收起" : ("展开更多（还有 " + hiddenCount + " 篇）");
+            moreBtn.setAttribute("aria-expanded", expandedAll ? "true" : "false");
+          }
+        }
+        if (countEl) countEl.textContent = "共 " + n + " 篇";
+        if (fromShelf) {
+          var book = document.getElementById("book-pages");
+          if (book) book.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      filterBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          curCat = b.getAttribute("data-filter");
+          applyState(false);
+        });
+      });
+      shelfRows.forEach(function (b) {
+        b.addEventListener("click", function () {
+          curCat = b.getAttribute("data-filter");
+          applyState(true);
+        });
+      });
+
+      function closeYearMenu() {
+        if (!yearMenu || !yearToggle) return;
+        yearMenu.hidden = true;
+        yearToggle.setAttribute("aria-expanded", "false");
+      }
+      if (moreBtn) {
+        moreBtn.addEventListener("click", function () {
+          expandedAll = !expandedAll;
+          applyState(false);
+          if (!expandedAll) {
+            var book = document.getElementById("book-pages");
+            if (book) book.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+      if (yearToggle && yearMenu) {
+        yearToggle.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var open = yearMenu.hidden;
+          yearMenu.hidden = !open;
+          yearToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        yearOptions.forEach(function (opt) {
+          opt.addEventListener("click", function (e) {
+            e.stopPropagation();
+            curYear = opt.getAttribute("data-year");
+            yearOptions.forEach(function (o) {
+              var active = o === opt;
+              o.classList.toggle("is-active", active);
+              o.setAttribute("aria-checked", active ? "true" : "false");
+            });
+            if (yearLabel) {
+              yearLabel.textContent = curYear === "all" ? "全部" : curYear;
+              yearLabel.classList.toggle("year-stamp-num", true);
+            }
+            if (yearToggle) yearToggle.classList.toggle("is-all", curYear === "all");
+            closeYearMenu();
+            applyState(false);
+          });
+        });
+        document.addEventListener("click", function () { closeYearMenu(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeYearMenu();
+        });
+      }
+
+      applyState(false); // 初始加载即执行月份折叠
+
+      /* 5. 复制邮箱 */
+      var copyBtn = document.getElementById("copy-mail");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var mail = "wosqinyi@qq.com";
+          function done() {
+            copyBtn.textContent = "已复制 ✓";
+            setTimeout(function () { copyBtn.textContent = "复制邮箱"; }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(mail).then(done, done);
+          } else { done(); }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
